@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12 個月節慶英打闖關網｜Pro 旗艦版</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --glass-bg: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-hover: rgba(255, 255, 255, 0.08);
+      --accent-primary: #6366f1;
+      --accent-secondary: #a855f7;
+      --accent-cyan: #06b6d4;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --success: #10b981;
+      --danger: #f43f5e;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 24px 20px;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.16) 0%, transparent 45%);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* ================= 0. 專屬歡迎首頁 (Landing Page) ================= */
+    #landing-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 860px;
+      width: 100%;
+      padding: 48px 32px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(20px);
+      border-radius: 28px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .landing-icon {
+      font-size: 4.5rem;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 24px rgba(99, 102, 241, 0.5));
+      animation: float 3.5s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .hero-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 99px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      color: #a5b4fc;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-bottom: 14px;
+    }
+    .landing-title {
+      margin: 0 0 16px 0;
+      font-size: 2.8rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 25%, #a5b4fc 75%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+    .landing-subtitle {
+      color: var(--text-muted);
+      font-size: 1.08rem;
+      line-height: 1.7;
+      max-width: 620px;
+      margin: 0 0 32px 0;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      width: 100%;
+      margin-bottom: 36px;
+      text-align: left;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .feature-card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .feature-card h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+      color: #fff;
+    }
+    .feature-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .start-cta-btn {
+      padding: 16px 44px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(99, 102, 241, 0.45);
+      transition: all 0.25s ease;
+    }
+    .start-cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 35px rgba(99, 102, 241, 0.65);
+      filter: brightness(1.1);
+    }
+    .landing-progress-pill {
+      margin-top: 16px;
+      font-size: 0.88rem;
+      color: #67e8f9;
+      font-weight: 600;
+    }
+
+    /* ================= 主應用容器 (進入首頁後顯示) ================= */
+    #app-container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      animation: fadeIn 0.4s ease;
+    }
+
+    header.app-header {
+      text-align: center;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+    header.app-header h1 {
+      margin: 4px 0 8px 0;
+      font-size: 2rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header.app-header p {
+      color: var(--text-muted);
+      margin: 0;
+      font-size: 0.92rem;
+    }
+
+    /* 頂部工具列 */
+    .toolbar {
+      margin-bottom: 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    button.tool-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+      background: var(--glass-bg);
+      color: var(--text-main);
+      backdrop-filter: blur(12px);
+    }
+    button.tool-btn:hover:not(:disabled) {
+      background: var(--glass-hover);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-1px);
+    }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      border: none;
+      color: white;
+      box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+    }
+    button.weakness-btn {
+      background: rgba(244, 63, 94, 0.15);
+      border-color: rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+    }
+
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    /* 1. 12 個月年曆網格 */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+      width: 100%;
+      max-width: 1000px;
+    }
+    .month-card {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      border-radius: 16px;
+      padding: 22px;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .month-card:hover:not(.locked) {
+      transform: translateY(-5px);
+      border-color: rgba(99, 102, 241, 0.6);
+      box-shadow: 0 12px 30px rgba(99, 102, 241, 0.18);
+    }
+    .month-card.locked {
+      opacity: 0.42;
+      cursor: not-allowed;
+      filter: grayscale(0.7);
+    }
+    .month-card.cleared {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.08), rgba(255, 255, 255, 0.02));
+    }
+    .badge {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-weight: 700;
+    }
+    .badge.cleared { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge.open { background: rgba(99, 102, 241, 0.2); color: #a5b4fc; border: 1px solid rgba(99, 102, 241, 0.3); }
+    .badge.locked { background: rgba(255, 255, 255, 0.08); color: #94a3b8; }
+    .month-icon { font-size: 2.3rem; margin-bottom: 10px; }
+    .month-title { font-size: 1.15rem; font-weight: 700; margin: 4px 0; color: #fff; }
+    .month-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0 0 14px 0; line-height: 1.5; }
+    .mini-progress-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: #a5b4fc;
+      font-weight: 700;
+    }
+
+    /* 2. 單月 6 關選擇畫面 */
+    #stage-select-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px;
+      width: 100%;
+      max-width: 860px;
+    }
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      width: 100%;
+      margin-top: 24px;
+    }
+    .stage-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .stage-card:hover:not(.locked) {
+      border-color: var(--accent-primary);
+      background: rgba(99, 102, 241, 0.1);
+      transform: translateY(-3px);
+    }
+    .stage-card.locked { opacity: 0.4; cursor: not-allowed; }
+    .stage-card.cleared {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .stage-card.boss {
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+    .stage-card.boss:not(.locked) {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.12), rgba(168, 85, 247, 0.08));
+    }
+
+    /* 3. 遊戲主畫面 */
+    #game-area {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px;
+      width: 100%;
+      max-width: 800px;
+    }
+    .game-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--glass-border);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .timer-banner {
+      display: none;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+      color: #fda4af;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .word-stage {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 20px 44px;
+      margin: 10px 0 18px 0;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+    .word-display {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 3.6rem;
+      font-weight: 800;
+      letter-spacing: 8px;
+    }
+    .char-done { color: var(--success); text-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+    .char-current {
+      color: #ffffff;
+      border-bottom: 4px solid var(--accent-cyan);
+      text-shadow: 0 0 20px rgba(6, 182, 212, 0.7);
+    }
+    .char-todo { color: #475569; }
+
+    .shake { animation: shake 0.28s; }
+    .shake .char-current { color: var(--danger) !important; border-color: var(--danger); }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    .hint-box {
+      background: rgba(6, 182, 212, 0.12);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      color: #67e8f9;
+      padding: 8px 20px;
+      border-radius: 99px;
+      font-weight: 600;
+      margin-bottom: 26px;
+      font-size: 0.92rem;
+    }
+
+    /* 虛擬鍵盤 */
+    .keyboard {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 26px;
+      user-select: none;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .kb-row { display: flex; justify-content: center; gap: 7px; }
+    .key {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 1.05rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.45);
+      transition: all 0.1s ease;
+      position: relative;
+    }
+    .key[data-key="F"]::after, .key[data-key="J"]::after {
+      content: '';
+      position: absolute;
+      bottom: 5px;
+      width: 14px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.7);
+    }
+    .f-pinky  { background: rgba(244, 63, 94, 0.16); color: #fda4af; }
+    .f-ring   { background: rgba(249, 115, 22, 0.16); color: #fdba74; }
+    .f-middle { background: rgba(234, 179, 8, 0.16);  color: #fde047; }
+    .f-index-l{ background: rgba(16, 185, 129, 0.16); color: #6ee7b7; }
+    .f-index-r{ background: rgba(59, 130, 246, 0.18); color: #93c5fd; }
+
+    .key.target {
+      background: var(--accent-cyan) !important;
+      color: #090d16 !important;
+      border-color: #cffafe;
+      box-shadow: 0 0 18px rgba(6, 182, 212, 0.75);
+      transform: translateY(-2px) scale(1.08);
+      z-index: 2;
+    }
+    .key.wrong {
+      background: var(--danger) !important;
+      color: white !important;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.8);
+      transform: scale(0.94);
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-primary), var(--accent-secondary));
+      width: 0%;
+      transition: width 0.3s ease;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+    }
+
+    /* 4. 過關結算彈窗 */
+    #victory-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 15, 0.8);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 20px;
+    }
+    .modal-content {
+      background: #111827;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 32px;
+      border-radius: 24px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .stat-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .stat-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-cyan);
+    }
+    .stat-lbl { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
+
+    .analysis-box {
+      background: rgba(244, 63, 94, 0.08);
+      border: 1px solid rgba(244, 63, 94, 0.25);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+      text-align: left;
+    }
+    .analysis-box.perfect {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.3);
+      text-align: center;
+    }
+    .analysis-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #fda4af;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .weak-key-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      background: rgba(0, 0, 0, 0.25);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 0.88rem;
+    }
+    .weak-key-badge {
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--danger);
+      color: white;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .landing-title { font-size: 2rem; }
+      .key { width: 32px; height: 38px; font-size: 0.85rem; }
+      .word-display { font-size: 2.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 專屬歡迎首頁 ================= -->
+  <section id="landing-view">
+    <div class="landing-icon">🎡</div>
+    <div class="hero-badge">TOUCH TYPING ACADEMY</div>
+    <h1 class="landing-title">12 個月節慶英打闖關網</h1>
+    <p class="landing-subtitle">
+      告別枯燥的鍵盤練習！透過 12 個月節慶主題、72 道循序漸進的指法關卡與即時錯字診斷，帶你從中排定位鍵開始，輕鬆練成不看鍵盤的盲打高手。
+    </p>
+
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-card-icon">📅</div>
+        <h3>72 關漸進式特訓</h3>
+        <p>每月 6 關，從「中排 → 上排 → 下排」逐步解鎖至「節慶長字與限時魔王關」。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎯</div>
+        <h3>智慧錯字與指法診斷</h3>
+        <p>過關自動統計最常按錯的字母與對應手指，並生成專屬「弱點特訓營」。</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-card-icon">🎆</div>
+        <h3>節慶煙火與聲光回饋</h3>
+        <p>F/J 定位鍵提示、左右手分區配色，通關施放專屬節慶煙火與勝利音效。</p>
+      </div>
+    </div>
+
+    <button class="start-cta-btn" id="enter-app-btn" onclick="enterApp()">🚀 開始闖關挑戰</button>
+    <div class="landing-progress-pill" id="landing-progress-text">目前闖關進度：0 / 72 關</div>
+  </section>
+
+  <!-- ================= 主應用介面 (年曆 / 選關 / 遊戲) ================= -->
+  <div id="app-container">
+    <header class="app-header">
+      <h1>🎡 12 個月節慶英打闖關網</h1>
+      <p>點擊已解鎖月份展開 6 關特訓，完成第六關即可解鎖下個月份並施放慶祝煙火！</p>
+    </header>
+
+    <div class="toolbar">
+      <button class="tool-btn" onclick="returnToLanding()">🏠 返回首頁</button>
+      <button class="tool-btn" id="sound-toggle">🔊 音效：開啟</button>
+      <button class="tool-btn weakness-btn" id="weakness-train-btn" onclick="startWeaknessTraining()" style="display:none;">🎯 弱點特訓營</button>
+      <button class="tool-btn" onclick="triggerCelebration(1, true)">🎆 預覽煙火</button>
+      <button class="tool-btn" onclick="resetProgress()" style="color: #fda4af;">重置進度</button>
+    </div>
+
+    <!-- 畫面 1：12 個月年曆區 -->
+    <div id="calendar-view" class="calendar-grid"></div>
+
+    <!-- 畫面 2：單月 6 關選擇區 -->
+    <div id="stage-select-area" class="glass-panel">
+      <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+        <button class="tool-btn" onclick="backToCalendar()">← 返回 12 個月年曆</button>
+        <span id="month-stage-progress" style="font-weight: 700; color: #a5b4fc;">完成度：0 / 6 關</span>
+      </div>
+      <div style="text-align: center; margin-top: 14px;">
+        <div id="sel-month-icon" style="font-size: 3.2rem;">🎆</div>
+        <h2 id="sel-month-title" style="margin: 8px 0; font-size: 1.5rem;">一月：跨年元旦 - 選擇關卡</h2>
+        <p id="sel-month-desc" style="color: var(--text-muted); margin: 0;">迎接新年的第一道曙光，完成 6 關特訓解鎖下個月！</p>
+      </div>
+      <div class="stages-grid" id="stages-grid"></div>
+    </div>
+
+    <!-- 畫面 3：遊戲練習區 -->
+    <div id="game-area" class="glass-panel">
+      <div class="game-header">
+        <button class="tool-btn" id="back-btn" onclick="backToStageSelect()">← 返回關卡列表</button>
+        <div style="text-align: center;">
+          <strong id="game-title" style="font-size: 1.15rem; color: #fff;">一月 - Stage 1</strong>
+          <div id="game-subtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 2px;">中排鍵基礎定位</div>
+        </div>
+        <div id="progress-text" style="font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--accent-cyan);">0 / 8</div>
+      </div>
+
+      <div class="timer-banner" id="timer-banner">⏱️ 限時挑戰剩餘時間：<span id="time-left">45</span> 秒</div>
+
+      <div class="word-stage">
+        <div class="word-display" id="word-display"></div>
+      </div>
+
+      <div class="hint-box" id="hint-box">💡 提示：準備開始</div>
+
+      <div class="keyboard" id="keyboard"></div>
+
+      <div style="width: 100%;">
+        <div style="font-size: 0.85rem; color: var(--text-muted); text-align: right;" id="progress-label">本關目標進度：已打對 0 / 8 個單字</div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 畫面 4：過關結算與錯字分析診斷彈窗 -->
+  <div id="victory-modal">
+    <div class="modal-content">
+      <div id="victory-icon" style="font-size: 3.6rem; margin-bottom: 6px;">🎉</div>
+      <h2 id="victory-title" style="margin: 0 0 6px 0; font-size: 1.5rem;">Stage 1 通關！</h2>
+      <p id="victory-desc" style="color: var(--text-muted); margin: 0; font-size: 0.9rem;">已解鎖下一關特訓！</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-val" id="stat-accuracy">100%</div>
+          <div class="stat-lbl">本關按鍵準確率</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val" id="stat-wpm">32</div>
+          <div class="stat-lbl">打字速度 (WPM)</div>
+        </div>
+      </div>
+
+      <div id="error-analysis-container"></div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="tool-btn" style="flex: 1; padding: 12px;" onclick="closeVictoryModal(false)">返回選單</button>
+        <button class="tool-btn primary" style="flex: 1.3; padding: 12px;" id="next-stage-btn" onclick="closeVictoryModal(true)">挑戰下一關 →</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // 1. 鍵盤排數基礎題庫
+  const ROW_POOLS = {
+    home:   ["ask", "sad", "lad", "all", "fall", "hall", "salad", "flash", "glass", "add", "dad", "gas", "has", "jag"],
+    top:    ["we", "up", "it", "or", "to", "try", "out", "top", "pot", "toy", "pet", "eye", "you", "tree", "type", "write", "power", "quiet"],
+    bottom: ["zoo", "box", "van", "man", "can", "ban", "mix", "fix", "cab", "mad", "bad", "name", "cave", "zero", "moon", "move"]
+  };
+
+  // 2. 12 個月節慶資料
+  const MONTHS_DATA = [
+    { id: 1,  icon: "🎆", name: "一月：跨年元旦", desc: "迎接新年的第一道曙光，踏上指法特訓之旅！", short: ["new", "year", "day", "one", "sun", "sky", "wish", "hope"], long: ["january", "sunrise", "forward", "newyear", "promise"] },
+    { id: 2,  icon: "🧨", name: "二月：農曆新年", desc: "點燃鞭炮，迎春接福，喜氣洋洋過好年！", short: ["red", "gold", "fire", "luck", "lion", "drum", "rich", "gift"], long: ["lantern", "fortune", "dragon", "festival", "firework"] },
+    { id: 3,  icon: "🌱", name: "三月：植樹春分", desc: "春暖花開，播下希望的種子！", short: ["tree", "leaf", "seed", "grow", "park", "root", "wood", "rain"], long: ["spring", "forest", "nature", "flower", "blossom"] },
+    { id: 4,  icon: "🐣", name: "四月：兒童清明", desc: "春日踏青放風箏，享受快樂時光！", short: ["play", "kite", "game", "jump", "kid", "toy", "hill", "wind"], long: ["children", "holiday", "outdoor", "laughter", "balloon"] },
+    { id: 5,  icon: "💐", name: "五月：溫馨母親節", desc: "獻上康乃馨，大聲說出感謝與愛！", short: ["mom", "love", "care", "kind", "hug", "warm", "home", "pink"], long: ["mother", "thankful", "family", "blessing", "carnation"] },
+    { id: 6,  icon: "🐉", name: "六月：端午龍舟", desc: "划龍舟吃粽子，齊心協力向前衝！", short: ["boat", "race", "team", "fast", "win", "river", "rice", "wave"], long: ["dragon", "paddle", "champion", "summer", "tradition"] },
+    { id: 7,  icon: "☀️", name: "七月：盛夏暑假", desc: "陽光、沙灘、海浪與冰淇淋！", short: ["sun", "swim", "sea", "sand", "cool", "blue", "camp", "ice"], long: ["vacation", "sunshine", "beach", "dolphin", "adventure"] },
+    { id: 8,  icon: "🏮", name: "八月：父親七夕", desc: "浪漫星空與感謝爸爸的英雄時刻！", short: ["dad", "hero", "moon", "night", "star", "love", "ship", "bridge"], long: ["father", "galaxy", "evening", "respect", "twinkle"] },
+    { id: 9,  icon: "🌕", name: "九月：中秋團圓", desc: "月圓人團圓，柚子月餅與烤肉香！", short: ["full", "cake", "joy", "tea", "light", "round", "sweet", "glow"], long: ["autumn", "reunion", "mooncake", "together", "harvest"] },
+    { id: 10, icon: "🇹🇼", name: "十月：光輝十月", desc: "璀璨煙火點亮夜空，普天同慶！", short: ["flag", "party", "music", "dance", "cheer", "proud", "song"], long: ["national", "parade", "celebrate", "freedom", "sparkle"] },
+    { id: 11, icon: "🦃", name: "十一月：感恩秋收", desc: "細數這一年收穫的所有美好！", short: ["thank", "share", "feast", "smile", "friend", "corn", "pie"], long: ["grateful", "kindness", "together", "blessing", "november"] },
+    { id: 12, icon: "🎄", name: "十二月：聖誕佳節", desc: "鈴聲響起，雪花紛飛，迎向終極挑戰！", short: ["snow", "bell", "santa", "merry", "angel", "star", "sled"], long: ["christmas", "reindeer", "winter", "presents", "december"] }
+  ];
+
+  // 每月 6 關結構
+  const STAGE_TEMPLATES = [
+    { stage: 1, title: "Stage 1：中排鍵暖身", desc: "專注 ASDFGHJKL 基礎定位", target: 8,  timeLimit: 0,  type: "home" },
+    { stage: 2, title: "Stage 2：上排鍵加入", desc: "練習 QWERTYUIOP 向上伸展", target: 8,  timeLimit: 0,  type: "top" },
+    { stage: 3, title: "Stage 3：下排鍵挑戰", desc: "練習 ZXCVBNM 向下移動",   target: 8,  timeLimit: 0,  type: "bottom" },
+    { stage: 4, title: "Stage 4：節慶主題單字", desc: "全鍵盤綜合節慶詞彙",     target: 10, timeLimit: 0,  type: "fest_short" },
+    { stage: 5, title: "Stage 5：節慶長字特訓", desc: "訓練手指連續盲打耐力",   target: 10, timeLimit: 0,  type: "fest_long" },
+    { stage: 6, title: "Stage 6：月度限時魔王", desc: "45秒內完成！過關放專屬煙火", target: 10, timeLimit: 45, type: "boss" }
+  ];
+
+  const FINGER_HINTS = {
+    Q:"左手小指", A:"左手小指", Z:"左手小指",
+    W:"左手無名指", S:"左手無名指", X:"左手無名指",
+    E:"左手中指", D:"左手中指", C:"左手中指",
+    R:"左手食指", F:"左手食指(定位鍵)", V:"左手食指", T:"左手食指", G:"左手食指", B:"左手食指",
+    Y:"右手食指", H:"右手食指", N:"右手食指", U:"右手食指", J:"右手食指(定位鍵)", M:"右手食指",
+    I:"右手中指", K:"右手中指",
+    O:"右手無名指", L:"右手無名指",
+    P:"右手小指"
+  };
+
+  // 3. 進度與數據統計狀態
+  let totalCleared = parseInt(localStorage.getItem('typing72_cleared') || '0');
+  let globalErrorStats = JSON.parse(localStorage.getItem('typing72_errors') || '{}');
+  let activeMonthId = 1;
+  let activeStageNum = 1;
+  let isWeaknessMode = false;
+
+  let currentWordPool = [];
+  let currentWord = "";
+  let previousWord = ""; // 記錄上一題單字，避免連續重複
+  let charIndex = 0;
+  let completedWords = 0;
+  let targetWordsCount = 8;
+  let timerInterval = null;
+  let timeLeft = 0;
+  let soundEnabled = true;
+
+  let stageStartTime = 0;
+  let totalKeystrokes = 0;
+  let correctKeystrokes = 0;
+  let stageMistakes = {};
+
+  // ================= 首頁與主畫面切換邏輯 =================
+  function updateLandingStats() {
+    document.getElementById('landing-progress-text').textContent = `目前闖關進度：${totalCleared} / 72 關`;
+    const btn = document.getElementById('enter-app-btn');
+    if (totalCleared > 0 && totalCleared < 72) {
+      btn.textContent = "🔥 繼續未完的挑戰";
+    } else if (totalCleared >= 72) {
+      btn.textContent = "🏆 重溫全破年曆";
+    } else {
+      btn.textContent = "🚀 開始闖關挑戰";
+    }
+  }
+
+  function enterApp() {
+    // 順便在點擊按鈕時喚醒瀏覽器音效引擎
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    document.getElementById('landing-view').style.display = 'none';
+    document.getElementById('app-container').style.display = 'flex';
+    backToCalendar();
+  }
+
+  function returnToLanding() {
+    clearInterval(timerInterval);
+    document.getElementById('app-container').style.display = 'none';
+    document.getElementById('landing-view').style.display = 'flex';
+    updateLandingStats();
+  }
+
+  // 4. Web Audio API 合成音效
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  function playSound(type) {
+    if (!soundEnabled) return;
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+
+    if (type === 'type') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(640, now);
+      osc.frequency.exponentialRampToValueAtTime(160, now + 0.045);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.045);
+      osc.start(now); osc.stop(now + 0.045);
+    } else if (type === 'error') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(135, now);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
+      osc.start(now); osc.stop(now + 0.16);
+    } else if (type === 'win') {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = 'sine'; o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.setValueAtTime(freq, now + i * 0.09);
+        g.gain.setValueAtTime(0.18, now + i * 0.09);
+        g.gain.exponentialRampToValueAtTime(0.01, now + i * 0.09 + 0.35);
+        o.start(now + i * 0.09); o.stop(now + i * 0.09 + 0.35);
+      });
+    }
+  }
+
+  document.getElementById('sound-toggle').addEventListener('click', (e) => {
+    soundEnabled = !soundEnabled;
+    e.target.textContent = soundEnabled ? "🔊 音效：開啟" : "🔇 音效：靜音";
+  });
+
+  // 5. 初始化虛擬鍵盤
+  function buildKeyboard() {
+    const rows = [
+      ["Q","W","E","R","T","Y","U","I","O","P"],
+      ["A","S","D","F","G","H","J","K","L"],
+      ["Z","X","C","V","B","N","M"]
+    ];
+    const fingerClass = (k) => {
+      if ("QAZ".includes(k)) return "f-pinky";
+      if ("WSX".includes(k)) return "f-ring";
+      if ("EDC".includes(k)) return "f-middle";
+      if ("RFVTGB".includes(k)) return "f-index-l";
+      if ("YHNUJM".includes(k)) return "f-index-r";
+      if ("IK".includes(k)) return "f-middle";
+      if ("OL".includes(k)) return "f-ring";
+      return "f-pinky";
+    };
+    document.getElementById('keyboard').innerHTML = rows.map(row => `
+      <div class="kb-row">
+        ${row.map(k => `<div class="key ${fingerClass(k)}" data-key="${k}">${k}</div>`).join('')}
+      </div>
+    `).join('');
+  }
+
+  function updateWeaknessButton() {
+    const btn = document.getElementById('weakness-train-btn');
+    const sortedErrors = Object.entries(globalErrorStats).sort((a, b) => b[1] - a[1]);
+    if (sortedErrors.length > 0) {
+      const topWeak = sortedErrors.slice(0, 3).map(item => item[0]).join(', ');
+      btn.style.display = 'inline-block';
+      btn.textContent = `🎯 弱點特訓營 (${topWeak})`;
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+
+  // 6. 渲染 12 個月年曆
+  function renderCalendar() {
+    updateWeaknessButton();
+    const grid = document.getElementById('calendar-view');
+    grid.innerHTML = MONTHS_DATA.map(m => {
+      const monthStartIdx = (m.id - 1) * 6;
+      const isLocked = totalCleared < monthStartIdx;
+      const clearedInMonth = Math.max(0, Math.min(6, totalCleared - monthStartIdx));
+      const isMonthCleared = clearedInMonth === 6;
+
+      let statusClass = isLocked ? 'locked' : (isMonthCleared ? 'cleared' : '');
+      let badgeText = isLocked ? '🔒 未解鎖' : (isMonthCleared ? '✅ 已全破' : '🔥 進行中');
+      let badgeClass = isLocked ? 'locked' : (isMonthCleared ? 'cleared' : 'open');
+
+      return `
+        <div class="month-card ${statusClass}" onclick="${isLocked ? '' : `openMonthStages(${m.id})`}">
+          <span class="badge ${badgeClass}">${badgeText}</span>
+          <div class="month-icon">${m.icon}</div>
+          <div class="month-title">${m.name}</div>
+          <p class="month-desc">${m.desc}</p>
+          <div class="mini-progress-wrap">
+            <span>訓練進度</span>
+            <span>${clearedInMonth} / 6 關</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 7. 打開單月 6 關選單
+  function openMonthStages(monthId) {
+    isWeaknessMode = false;
+    activeMonthId = monthId;
+    const mData = MONTHS_DATA.find(m => m.id === monthId);
+    const monthStartIdx = (monthId - 1) * 6;
+    const clearedInMonth = Math.max(0, Math.min(6, totalCleared - monthStartIdx));
+
+    document.getElementById('calendar-view').style.display = 'none';
+    document.getElementById('game-area').style.display = 'none';
+    document.getElementById('stage-select-area').style.display = 'flex';
+
+    document.getElementById('sel-month-icon').textContent = mData.icon;
+    document.getElementById('sel-month-title').textContent = `${mData.name} - 選擇關卡`;
+    document.getElementById('sel-month-desc').textContent = mData.desc;
+    document.getElementById('month-stage-progress').textContent = `完成度：${clearedInMonth} / 6 關`;
+
+    const stagesGrid = document.getElementById('stages-grid');
+    stagesGrid.innerHTML = STAGE_TEMPLATES.map(st => {
+      const globalIdx = monthStartIdx + (st.stage - 1);
+      const isLocked = totalCleared < globalIdx;
+      const isCleared = totalCleared > globalIdx;
+      const isBoss = st.stage === 6;
+
+      let cls = `stage-card ${isLocked ? 'locked' : ''} ${isCleared ? 'cleared' : ''} ${isBoss ? 'boss' : ''}`;
+      let statusIcon = isLocked ? '🔒 未解鎖' : (isCleared ? '⭐ 已過關' : '▶️ 點擊開始');
+
+      return `
+        <div class="${cls}" onclick="${isLocked ? '' : `startStage(${monthId}, ${st.stage})`}">
+          <div style="display:flex; justify-content:space-between; font-size:0.78rem; font-weight:800; margin-bottom:6px; color:${isBoss ? '#fda4af' : '#a5b4fc'};">
+            <span>${isBoss ? '👑 FINAL BOSS' : `LEVEL ${st.stage}`}</span>
+            <span>${statusIcon}</span>
+          </div>
+          <div style="font-weight:700; font-size:1.05rem; margin-bottom:4px; color:#fff;">${st.title}</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">${st.desc}</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // 8. 開始具體關卡
+  function startStage(monthId, stageNum) {
+    isWeaknessMode = false;
+    activeMonthId = monthId;
+    activeStageNum = stageNum;
+    const mData = MONTHS_DATA.find(m => m.id === monthId);
+    const stData = STAGE_TEMPLATES.find(s => s.stage === stageNum);
+
+    if (stData.type === 'home') currentWordPool = ROW_POOLS.home;
+    else if (stData.type === 'top') currentWordPool = ROW_POOLS.top;
+    else if (stData.type === 'bottom') currentWordPool = ROW_POOLS.bottom;
+    else if (stData.type === 'fest_short') currentWordPool = mData.short;
+    else if (stData.type === 'fest_long') currentWordPool = mData.long;
+    else currentWordPool = [...mData.short, ...mData.long];
+
+    setupGameSession(`${mData.name} - ${stData.title}`, stData.desc, stData.target, stData.timeLimit, "← 返回關卡列表");
+  }
+
+  function startWeaknessTraining() {
+    isWeaknessMode = true;
+    const sortedErrors = Object.entries(globalErrorStats).sort((a, b) => b[1] - a[1]);
+    const topWeakLetters = sortedErrors.slice(0, 3).map(item => item[0].toLowerCase());
+
+    let allWords = [...ROW_POOLS.home, ...ROW_POOLS.top, ...ROW_POOLS.bottom];
+    MONTHS_DATA.forEach(m => allWords.push(...m.short, ...m.long));
+    allWords = [...new Set(allWords)];
+
+    const targetedWords = allWords.filter(w => topWeakLetters.some(ch => w.includes(ch)));
+    currentWordPool = targetedWords.length > 0 ? targetedWords : allWords;
+
+    const weakDisplay = topWeakLetters.map(c => c.toUpperCase()).join('、');
+    setupGameSession("🎯 弱點字母特訓營", `重點強化易錯按鍵：[ ${weakDisplay} ]`, 10, 0, "← 返回 12 個月年曆");
+  }
+
+  function setupGameSession(title, subtitle, target, timeLimit, backLabel) {
+    completedWords = 0;
+    targetWordsCount = target;
+    previousWord = ""; // 每關開始時重置上一題紀錄
+    stageStartTime = Date.now();
+    totalKeystrokes = 0;
+    correctKeystrokes = 0;
+    stageMistakes = {};
+
+    document.getElementById('calendar-view').style.display = 'none';
+    document.getElementById('stage-select-area').style.display = 'none';
+    document.getElementById('game-area').style.display = 'flex';
+
+    document.getElementById('game-title').textContent = title;
+    document.getElementById('game-subtitle').textContent = subtitle;
+    const backBtn = document.getElementById('back-btn');
+    backBtn.textContent = backLabel;
+    backBtn.onclick = isWeaknessMode ? backToCalendar : backToStageSelect;
+
+    clearInterval(timerInterval);
+    const timerBanner = document.getElementById('timer-banner');
+    if (timeLimit > 0) {
+      timeLeft = timeLimit;
+      timerBanner.style.display = 'block';
+      document.getElementById('time-left').textContent = timeLeft;
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        document.getElementById('time-left').textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('⏰ 時間到！差一點點就過關了，調整呼吸再挑戰一次！');
+          startStage(activeMonthId, activeStageNum);
+        }
+      }, 1000);
+    } else {
+      timerBanner.style.display = 'none';
+    }
+
+    updateProgressUI();
+    nextWord();
+  }
+
+  // 出題函式：確保新單字絕對不會跟上一題重複
+  function nextWord() {
+    let candidates = currentWordPool;
+    if (currentWordPool.length > 1 && previousWord) {
+      candidates = currentWordPool.filter(w => w !== previousWord);
+    }
+    currentWord = candidates[Math.floor(Math.random() * candidates.length)];
+    previousWord = currentWord;
+    charIndex = 0;
+    renderWord();
+  }
+
+  function renderWord() {
+    const display = document.getElementById('word-display');
+    let html = '';
+    for (let i = 0; i < currentWord.length; i++) {
+      if (i < charIndex) html += `<span class="char-done">${currentWord[i]}</span>`;
+      else if (i === charIndex) html += `<span class="char-current">${currentWord[i]}</span>`;
+      else html += `<span class="char-todo">${currentWord[i]}</span>`;
+    }
+    display.innerHTML = html;
+
+    const targetChar = currentWord[charIndex].toUpperCase();
+    document.querySelectorAll('.key').forEach(el => el.classList.remove('target'));
+    const targetKeyEl = document.querySelector(`.key[data-key="${targetChar}"]`);
+    if (targetKeyEl) targetKeyEl.classList.add('target');
+
+    document.getElementById('hint-box').textContent = `💡 指法提示：請用「${FINGER_HINTS[targetChar] || '對應手指'}」按下 [ ${targetChar} ] 鍵`;
+  }
+
+  function updateProgressUI() {
+    document.getElementById('progress-text').textContent = `${completedWords} / ${targetWordsCount}`;
+    document.getElementById('progress-label').textContent = `本關目標進度：已打對 ${completedWords} / ${targetWordsCount} 個單字`;
+    document.getElementById('progress-fill').style.width = `${(completedWords / targetWordsCount) * 100}%`;
+  }
+
+  // 9. 鍵盤輸入偵測
+  window.addEventListener('keydown', (e) => {
+    if (document.getElementById('app-container').style.display !== 'flex') return;
+    if (document.getElementById('game-area').style.display !== 'flex') return;
+    if (e.key.length !== 1 || !/[a-zA-Z]/.test(e.key)) return;
+
+    const pressed = e.key.toLowerCase();
+    const expected = currentWord[charIndex].toLowerCase();
+    const expectedUpper = expected.toUpperCase();
+
+    totalKeystrokes++;
+
+    if (pressed === expected) {
+      correctKeystrokes++;
+      playSound('type');
+      charIndex++;
+      if (charIndex >= currentWord.length) {
+        completedWords++;
+        updateProgressUI();
+        if (completedWords >= targetWordsCount) {
+          handleStageClear();
+        } else {
+          nextWord();
+        }
+      } else {
+        renderWord();
+      }
+    } else {
+      stageMistakes[expectedUpper] = (stageMistakes[expectedUpper] || 0) + 1;
+      globalErrorStats[expectedUpper] = (globalErrorStats[expectedUpper] || 0) + 1;
+      localStorage.setItem('typing72_errors', JSON.stringify(globalErrorStats));
+
+      playSound('error');
+      const display = document.getElementById('word-display');
+      display.classList.remove('shake');
+      void display.offsetWidth;
+      display.classList.add('shake');
+
+      const wrongKeyEl = document.querySelector(`.key[data-key="${pressed.toUpperCase()}"]`);
+      if (wrongKeyEl) {
+        wrongKeyEl.classList.add('wrong');
+        setTimeout(() => wrongKeyEl.classList.remove('wrong'), 250);
+      }
+    }
+  });
+
+  // 10. 過關結算與診斷報告
+  function handleStageClear() {
+    clearInterval(timerInterval);
+    playSound('win');
+
+    const elapsedMinutes = Math.max((Date.now() - stageStartTime) / 60000, 0.05);
+    const wpm = Math.round((correctKeystrokes / 5) / elapsedMinutes);
+    const accuracy = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+
+    document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+    document.getElementById('stat-wpm').textContent = `${wpm}`;
+
+    const analysisContainer = document.getElementById('error-analysis-container');
+    const mistakeList = Object.entries(stageMistakes).sort((a, b) => b[1] - a[1]);
+
+    if (mistakeList.length === 0) {
+      analysisContainer.innerHTML = `
+        <div class="analysis-box perfect">
+          <div style="font-size: 1.1rem; font-weight: 800; color: #6ee7b7; margin-bottom: 4px;">✨ 完美零失誤通關！</div>
+          <div style="font-size: 0.85rem; color: #a7f3d0;">所有按鍵一次精準命中，手指肌肉記憶非常穩定！</div>
+        </div>
+      `;
+    } else {
+      const top3 = mistakeList.slice(0, 3);
+      analysisContainer.innerHTML = `
+        <div class="analysis-box">
+          <div class="analysis-title">🔍 本關最容易打錯的字母診斷：</div>
+          ${top3.map(([letter, count]) => `
+            <div class="weak-key-item">
+              <div>
+                <span class="weak-key-badge">${letter}</span>
+                <span style="color: #e2e8f0;">負責手指：<strong>${FINGER_HINTS[letter] || '對應手指'}</strong></span>
+              </div>
+              <span style="color: #fda4af; font-weight: 700;">按錯 ${count} 次</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    const nextBtn = document.getElementById('next-stage-btn');
+    if (isWeaknessMode) {
+      triggerCelebration(1, false);
+      document.getElementById('victory-icon').textContent = "🎯";
+      document.getElementById('victory-title').textContent = "弱點特訓完成！";
+      document.getElementById('victory-desc').textContent = "針對易錯字母的肌肉記憶已經強化！";
+      nextBtn.style.display = 'block';
+      nextBtn.textContent = "再練一輪弱點特訓";
+    } else {
+      const isMonthBoss = (activeStageNum === 6);
+      triggerCelebration(activeMonthId, isMonthBoss);
+
+      const clearedGlobalIdx = (activeMonthId - 1) * 6 + activeStageNum;
+      if (clearedGlobalIdx > totalCleared) {
+        totalCleared = clearedGlobalIdx;
+        localStorage.setItem('typing72_cleared', totalCleared);
+      }
+
+      const mData = MONTHS_DATA.find(m => m.id === activeMonthId);
+      if (isMonthBoss) {
+        document.getElementById('victory-icon').textContent = "🏆";
+        document.getElementById('victory-title').textContent = `恭喜完成 ${mData.name} 全部 6 關！`;
+        if (activeMonthId < 12) {
+          const nextMonth = MONTHS_DATA.find(m => m.id === activeMonthId + 1);
+          document.getElementById('victory-desc').textContent = `已為你解鎖「${nextMonth.name}」！`;
+          nextBtn.style.display = 'block';
+          nextBtn.textContent = `前往 ${nextMonth.name} →`;
+        } else {
+          document.getElementById('victory-desc').textContent = `傳奇誕生！你已經通關全年度 72 個節慶關卡！`;
+          nextBtn.style.display = 'none';
+        }
+      } else {
+        document.getElementById('victory-icon').textContent = "🎉";
+        document.getElementById('victory-title').textContent = `Stage ${activeStageNum} 過關！`;
+        document.getElementById('victory-desc').textContent = `指法越來越熟練了，準備好進入下一關了嗎？`;
+        nextBtn.style.display = 'block';
+        nextBtn.textContent = `挑戰 Stage ${activeStageNum + 1} →`;
+      }
+    }
+
+    document.getElementById('victory-modal').style.display = 'flex';
+  }
+
+  function triggerCelebration(month, isGrandFinale) {
+    if (!isGrandFinale) {
+      confetti({ particleCount: 75, spread: 65, origin: { y: 0.65 }, zIndex: 9999 });
+      return;
+    }
+
+    if (month === 1 || month === 10) {
+      const duration = 3000;
+      const end = Date.now() + duration;
+      const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 9999 };
+      const interval = setInterval(() => {
+        const timeLeft = end - Date.now();
+        if (timeLeft <= 0) return clearInterval(interval);
+        const particleCount = 50 * (timeLeft / duration);
+        confetti({ ...defaults, particleCount, origin: { x: Math.random() * 0.3 + 0.1, y: Math.random() - 0.2 } });
+        confetti({ ...defaults, particleCount, origin: { x: Math.random() * 0.3 + 0.6, y: Math.random() - 0.2 } });
+      }, 250);
+    } else if (month === 2 || month === 8 || month === 9) {
+      const colors = ['#f43f5e', '#f59e0b', '#fde047'];
+      confetti({ particleCount: 110, angle: 60, spread: 65, origin: { x: 0, y: 0.7 }, colors, zIndex: 9999 });
+      confetti({ particleCount: 110, angle: 120, spread: 65, origin: { x: 1, y: 0.7 }, colors, zIndex: 9999 });
+    } else if (month === 12) {
+      const duration = 3000;
+      const end = Date.now() + duration;
+      (function frame() {
+        confetti({ particleCount: 4, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#bae6fd', '#ffffff', '#38bdf8'], shapes: ['circle'], zIndex: 9999 });
+        confetti({ particleCount: 4, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#bae6fd', '#ffffff', '#38bdf8'], shapes: ['circle'], zIndex: 9999 });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      }());
+    } else {
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 }, zIndex: 9999 });
+    }
+  }
+
+  function closeVictoryModal(goNext) {
+    document.getElementById('victory-modal').style.display = 'none';
+    if (isWeaknessMode) {
+      if (goNext) startWeaknessTraining();
+      else backToCalendar();
+      return;
+    }
+
+    if (goNext) {
+      if (activeStageNum < 6) {
+        startStage(activeMonthId, activeStageNum + 1);
+      } else if (activeMonthId < 12) {
+        openMonthStages(activeMonthId + 1);
+      }
+    } else {
+      openMonthStages(activeMonthId);
+    }
+  }
+
+  function backToStageSelect() {
+    clearInterval(timerInterval);
+    openMonthStages(activeMonthId);
+  }
+
+  function backToCalendar() {
+    clearInterval(timerInterval);
+    document.getElementById('stage-select-area').style.display = 'none';
+    document.getElementById('game-area').style.display = 'none';
+    document.getElementById('calendar-view').style.display = 'grid';
+    renderCalendar();
+  }
+
+  function resetProgress() {
+    if (confirm('確定要清除所有 72 關過關紀錄與錯字統計，重新開始嗎？')) {
+      totalCleared = 0;
+      globalErrorStats = {};
+      localStorage.setItem('typing72_cleared', '0');
+      localStorage.setItem('typing72_errors', '{}');
+      updateLandingStats();
+      backToCalendar();
+    }
+  }
+
+  // 初始化啟動（預設停留在專屬首頁）
+  buildKeyboard();
+  updateLandingStats();
+</script>
+</body>
+</html>
